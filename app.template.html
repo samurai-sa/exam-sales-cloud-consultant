@@ -96,7 +96,7 @@ const DOMAINS = [
   { name: "データ管理", w: 18 },
   { name: "予測AI・生成AI", w: 13 },
 ];
-const EXAM_DATE = new Date(2026, 10, 30);
+const EXAM_DATE = new Date(2026, 11, 16, 11, 0);
 const KEY = "afsales-quiz-v1";
 let S = load();
 function load() { try { return JSON.parse(localStorage.getItem(KEY)) || { q: {}, star: {} }; } catch (e) { return { q: {}, star: {} }; } }
@@ -135,7 +135,7 @@ function home() {
   const answered = QUESTIONS.filter(q => st(q.id).last !== null).length;
   app.innerHTML = "";
   app.append($(`<div class="top"><h1>Agentforce Sales コンサルタント 問題集</h1>
-    <div class="count">受験目標 11/30 まで <b>${days > 0 ? days : 0}</b> 日</div></div>`));
+    <div class="count">試験 12/16 11:00 まで <b>${days > 0 ? days : 0}</b> 日</div></div>`));
   const p = $(`<section class="panel"><div class="top"><h2>分野別の到達度</h2><span class="small">${answered} / ${QUESTIONS.length} 問 回答済み</span></div><div class="domains"></div></section>`);
   const dbox = p.querySelector(".domains");
   DOMAINS.forEach(d => {
