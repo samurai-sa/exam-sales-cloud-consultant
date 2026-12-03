@@ -97,7 +97,8 @@ const DOMAINS = [
   { name: "データ管理", w: 18 },
   { name: "予測AI・生成AI", w: 13 },
 ];
-const EXAM_DATE = new Date(2026, 11, 16, 11, 0);
+const EXAM_DATE = new Date(2026, 11, 21, 12, 0);
+const EXAM_LABEL = `${EXAM_DATE.getMonth() + 1}/${EXAM_DATE.getDate()} ${EXAM_DATE.getHours()}:${String(EXAM_DATE.getMinutes()).padStart(2, "0")}`;
 const KEY = "afsales-quiz-v1";
 let S = load();
 function load() {
@@ -142,7 +143,7 @@ function home() {
   const answered = QUESTIONS.filter(q => st(q.id).last !== null).length;
   app.innerHTML = "";
   app.append($(`<div class="top"><h1>Agentforce Sales コンサルタント 問題集</h1>
-    <div class="count">試験 12/16 11:00 まで <b>${days > 0 ? days : 0}</b> 日</div></div>`));
+    <div class="count">試験 ${EXAM_LABEL} まで <b>${days > 0 ? days : 0}</b> 日</div></div>`));
   const p = $(`<section class="panel"><div class="top"><h2>分野別の到達度</h2><span class="small">${answered} / ${QUESTIONS.length} 問 回答済み</span></div><div class="domains"></div></section>`);
   const dbox = p.querySelector(".domains");
   DOMAINS.forEach(d => {
@@ -216,7 +217,7 @@ function buildReport(sessionDone) {
   const correct = answered.filter(q => st(q.id).last).length;
   const L = [];
   L.push(`# Agentforce Sales 問題集 学習レポート（${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()} ${now.getHours()}:${String(now.getMinutes()).padStart(2, "0")}）`);
-  L.push(`試験 12/16 11:00 まで ${days} 日 / 回答済み ${answered.length}/${QUESTIONS.length} 問 / 直近回答の正答率 ${answered.length ? Math.round(correct / answered.length * 100) : 0}%`);
+  L.push(`試験 ${EXAM_LABEL} まで ${days} 日 / 回答済み ${answered.length}/${QUESTIONS.length} 問 / 直近回答の正答率 ${answered.length ? Math.round(correct / answered.length * 100) : 0}%`);
   if (sessionDone && sessionDone.length) {
     const ok = sessionDone.filter(isRight).length;
     L.push("", `## 今回のセッション: ${session.label}  ${ok}/${sessionDone.length} 正解（${Math.round(ok / sessionDone.length * 100)}%）`);
