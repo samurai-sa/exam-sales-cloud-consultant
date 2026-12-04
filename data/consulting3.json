@@ -576,7 +576,7 @@
       0,
       1
     ],
-    "explanation": "Shield Platform Encryption は保存データを暗号化し、テナントシークレットや鍵の管理を顧客側で行える。Event Monitoring はレポートのエクスポートなどのユーザー操作をイベントとして記録し、トランザクションセキュリティポリシーで特定の操作をブロックできる。Field Audit Trail は項目履歴の長期保持、Data Detect は機密データの検出のための機能である。",
+    "explanation": "Shield Platform Encryption は保存データを暗号化し、テナントシークレットや鍵の管理を顧客側で行える。Event Monitoring はレポートのエクスポートなどのユーザー操作をイベントとして記録し、トランザクションセキュリティポリシーで特定の操作をブロックできる。Field Audit Trail（項目履歴の長期保持）と Data Detect（機密データの検出）も Shield の構成要素だが、今回の2つの要件には該当しない。Health Check は Shield ではなく標準のセキュリティ評価機能である。",
     "choiceNotes": [
       "正解。保存データの暗号化と顧客管理の鍵の要件に合う。",
       "正解。レポートエクスポートの監視とブロックの要件に合う。",
